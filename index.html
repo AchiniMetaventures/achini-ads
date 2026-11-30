@@ -108,7 +108,7 @@
 
   function message(ad) {
     var hidden = get(K.mode, "hidden") !== "visible";
-    return ad.text + "\n" + (hidden ? "[⠀](" + ad.image + ")" : ad.image);
+    return ad.text + (hidden ? "[⠀](" + ad.image + ")" : "\n" + ad.image);
   }
 
   function copy(text) {
