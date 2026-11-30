@@ -8,53 +8,57 @@
   :root { color-scheme: dark; --bg:#0f1117; --card:#181b24; --line:#2a2f3d; --txt:#e8eaf0; --mut:#8a90a2; --acc:#7c83ff; --ok:#3ecf8e; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  main { max-width:560px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:20px; margin:0 0 4px; }
-  .sub { color:var(--mut); margin:0 0 20px; font-size:14px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; }
-  .label { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
-  .next { font-size:20px; font-weight:600; margin:2px 0 12px; }
-  img { width:100%; border-radius:10px; display:block; margin-bottom:12px; }
-  button { width:100%; border:0; border-radius:10px; padding:14px; font-size:16px; font-weight:600; cursor:pointer; background:var(--acc); color:#fff; }
-  button.sec { background:transparent; border:1px solid var(--line); color:var(--txt); margin-top:8px; font-weight:500; }
-  .timer { text-align:center; margin-top:12px; font-size:14px; color:var(--mut); }
+  main { max-width:900px; margin:0 auto; padding:20px 16px 48px; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:0; }
+  .timer { font-size:14px; color:var(--mut); }
   .timer b.ready { color:var(--ok); }
-  .msg { text-align:center; min-height:20px; margin-top:10px; font-size:14px; color:var(--ok); }
-  input, select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--txt); font-size:14px; }
+  .sub { color:var(--mut); margin:2px 0 14px; font-size:14px; }
+  .msg { min-height:22px; margin:0 0 10px; font-size:14px; color:var(--ok); }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  @media (min-width:640px) { .grid { grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:860px) { .grid { grid-template-columns:repeat(4,1fr); } }
+  .tile { position:relative; display:block; width:100%; text-align:left; padding:0; cursor:pointer; color:inherit; font:inherit;
+          background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .tile:active { transform:scale(.98); }
+  .tile.next { border-color:var(--acc); box-shadow:0 0 0 1px var(--acc); }
+  .thumb { aspect-ratio:1/1; background:#0b0d12; display:flex; align-items:center; justify-content:center; }
+  .thumb img { width:100%; height:100%; object-fit:contain; display:block; }
+  .info { padding:10px 12px 12px; }
+  .name { font-weight:600; font-size:15px; line-height:1.25; }
+  .meta { color:var(--mut); font-size:12px; margin-top:2px; }
+  .badge { position:absolute; top:8px; left:8px; background:var(--acc); color:#fff; font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:16px; }
   details summary { cursor:pointer; color:var(--mut); font-size:14px; }
-  .row { display:flex; gap:8px; margin-top:8px; }
-  .row button { padding:10px; font-size:14px; }
+  input[type=text], select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--txt); font-size:14px; }
+  .row { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; }
+  .row input { width:auto; }
+  button.sec { background:transparent; border:1px solid var(--line); color:var(--txt); border-radius:8px; padding:9px 12px; font-size:14px; cursor:pointer; margin-top:12px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Achini Ads</h1>
-  <p class="sub">One tap copies the next announcement. Then paste and send in Discord.</p>
-
-  <div class="card">
-    <div class="label">Next announcement</div>
-    <div class="next" id="nextLabel">Loading...</div>
-    <img id="preview" alt="" hidden>
-    <button id="go">Copy and open Discord</button>
-    <button class="sec" id="copyOnly">Copy only</button>
+  <header>
+    <h1>Achini Ads</h1>
     <div class="timer" id="timer"></div>
-    <div class="msg" id="msg"></div>
-  </div>
+  </header>
+  <p class="sub">Tap an announcement to copy it. Then paste and send in Discord.</p>
+  <div class="msg" id="msg"></div>
+
+  <div class="grid" id="grid"></div>
 
   <div class="card">
     <details>
       <summary>Settings</summary>
       <p class="sub" style="margin-top:12px">Channel link (right click the channel in Discord, Copy Link). Saved on this device only.</p>
-      <input id="channel" placeholder="https://discord.com/channels/..." autocomplete="off">
+      <input type="text" id="channel" placeholder="https://discord.com/channels/..." autocomplete="off">
+      <div class="row"><input type="checkbox" id="openAfter"><label for="openAfter">Open Discord after copying</label></div>
       <p class="sub" style="margin-top:14px">Image link in the message. If Discord shows a broken or empty preview, switch to Visible.</p>
       <select id="imgMode">
         <option value="hidden">Hidden (invisible link)</option>
         <option value="visible">Visible (plain link)</option>
       </select>
-      <div class="row">
-        <button class="sec" id="skip">Skip to next ad</button>
-        <button class="sec" id="resetTimer">Reset timer</button>
-      </div>
+      <button class="sec" id="clearHistory">Clear posting history</button>
     </details>
   </div>
 </main>
@@ -62,33 +66,53 @@
 <script>
 (function () {
   var ADS = [];
-  var K = { idx: "achiniAds.idx", last: "achiniAds.last", ch: "achiniAds.channel", mode: "achiniAds.imgMode" };
+  var K = { posted: "achiniAds.posted", ch: "achiniAds.channel", mode: "achiniAds.imgMode", open: "achiniAds.openAfter" };
   var MIN_WAIT = 65 * 60 * 1000; // 1h05, slowmode is 1h
   var $ = function (id) { return document.getElementById(id); };
 
   function get(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-  function idx() { var i = parseInt(get(K.idx, "0"), 10) || 0; return ADS.length ? i % ADS.length : 0; }
-  function current() { return ADS[idx()]; }
+  function posted() { try { return JSON.parse(get(K.posted, "{}")) || {}; } catch (e) { return {}; } }
+  function lastAny() { var p = posted(), m = 0; for (var k in p) { if (p[k] > m) m = p[k]; } return m; }
+
+  function nextId() {
+    var p = posted(), best = null, bestT = Infinity;
+    ADS.forEach(function (a) { var t = p[a.id] || 0; if (t < bestT) { bestT = t; best = a.id; } });
+    return best;
+  }
+
+  function when(t) {
+    if (!t) return "Not posted yet";
+    var d = new Date(t), now = new Date();
+    var hm = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return d.toDateString() === now.toDateString() ? "Posted " + hm : "Posted " + d.toLocaleDateString([], { day: "numeric", month: "short" }) + " " + hm;
+  }
 
   function render() {
-    var ad = current();
-    if (!ad) { $("nextLabel").textContent = "No announcement found"; return; }
-    $("nextLabel").textContent = ad.label + " (" + (idx() + 1) + " of " + ADS.length + ")";
-    var img = $("preview"); img.src = ad.image; img.hidden = false;
-    img.onerror = function () { img.hidden = true; };
+    var grid = $("grid"), p = posted(), nx = nextId();
+    grid.innerHTML = "";
+    ADS.forEach(function (ad) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tile" + (ad.id === nx ? " next" : "");
+      b.setAttribute("aria-label", "Copy " + ad.label);
+      var badge = ad.id === nx ? '<span class="badge">NEXT</span>' : "";
+      b.innerHTML = badge + '<div class="thumb"><img alt="" loading="lazy"></div><div class="info"><div class="name"></div><div class="meta"></div></div>';
+      b.querySelector("img").src = ad.thumb || ad.image;
+      b.querySelector(".name").textContent = ad.label;
+      b.querySelector(".meta").textContent = when(p[ad.id]);
+      b.onclick = function () { pick(ad); };
+      grid.appendChild(b);
+    });
   }
 
   function message(ad) {
     var hidden = get(K.mode, "hidden") !== "visible";
-    return ad.text + "\n" + (hidden ? "[\u2800](" + ad.image + ")" : ad.image);
+    return ad.text + "\n" + (hidden ? "[⠀](" + ad.image + ")" : ad.image);
   }
 
   function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text);
-    }
+    if (navigator.clipboard && window.isSecureContext) { return navigator.clipboard.writeText(text); }
     return new Promise(function (res, rej) {
       var t = document.createElement("textarea");
       t.value = text; t.style.position = "fixed"; t.style.opacity = "0";
@@ -103,42 +127,40 @@
     return m ? "discord://-/channels/" + m[1] + "/" + m[2] : "";
   }
 
-  function advance() { set(K.idx, String((idx() + 1) % Math.max(ADS.length, 1))); set(K.last, String(Date.now())); render(); }
-
-  function doCopy(thenOpen) {
-    var ad = current(); if (!ad) return;
+  function pick(ad) {
     copy(message(ad)).then(function () {
-      $("msg").textContent = "Copied: " + ad.label + ". Paste it in Discord.";
-      var link = get(K.ch, ""), url = discordUrl(link);
-      advance();
-      if (thenOpen) {
-        if (url) { setTimeout(function () { window.location.href = url; }, 250); }
-        else { $("msg").textContent = "Copied. Add the channel link in Settings to open Discord automatically."; }
+      var p = posted(); p[ad.id] = Date.now(); set(K.posted, JSON.stringify(p));
+      render(); tick();
+      var open = get(K.open, "1") === "1", url = discordUrl(get(K.ch, ""));
+      if (open && url) {
+        $("msg").textContent = "Copied: " + ad.label + ". Opening Discord...";
+        setTimeout(function () { window.location.href = url; }, 250);
+      } else if (open) {
+        $("msg").textContent = "Copied: " + ad.label + ". Add the channel link in Settings to open Discord automatically.";
+      } else {
+        $("msg").textContent = "Copied: " + ad.label + ". Paste it in Discord.";
       }
-    }, function () { $("msg").textContent = "Copy was blocked. Tap the button again."; });
+    }, function () { $("msg").textContent = "Copy was blocked. Tap the tile again."; });
   }
 
   function tick() {
-    var last = parseInt(get(K.last, "0"), 10) || 0;
-    var left = last + MIN_WAIT - Date.now();
-    var t = $("timer");
+    var last = lastAny(), left = last + MIN_WAIT - Date.now(), t = $("timer");
     if (!last || left <= 0) { t.innerHTML = "<b class=\"ready\">Ready to post</b>"; return; }
     var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
     t.textContent = "Next post allowed in " + m + " min " + (s < 10 ? "0" : "") + s + " s";
   }
 
-  $("go").onclick = function () { doCopy(true); };
-  $("copyOnly").onclick = function () { doCopy(false); };
-  $("skip").onclick = function () { set(K.idx, String((idx() + 1) % Math.max(ADS.length, 1))); render(); };
-  $("resetTimer").onclick = function () { set(K.last, "0"); tick(); };
   $("channel").value = get(K.ch, "");
   $("channel").onchange = function () { set(K.ch, this.value.trim()); };
+  $("openAfter").checked = get(K.open, "1") === "1";
+  $("openAfter").onchange = function () { set(K.open, this.checked ? "1" : "0"); };
   $("imgMode").value = get(K.mode, "hidden");
   $("imgMode").onchange = function () { set(K.mode, this.value); };
+  $("clearHistory").onclick = function () { set(K.posted, "{}"); render(); tick(); };
 
   fetch("ads.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
     ADS = data; render(); tick();
-  }).catch(function () { $("nextLabel").textContent = "Could not load ads.json"; });
+  }).catch(function () { $("msg").textContent = "Could not load ads.json"; });
 
   setInterval(tick, 1000);
 })();
