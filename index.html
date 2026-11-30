@@ -20,7 +20,7 @@
   .timer { text-align:center; margin-top:12px; font-size:14px; color:var(--mut); }
   .timer b.ready { color:var(--ok); }
   .msg { text-align:center; min-height:20px; margin-top:10px; font-size:14px; color:var(--ok); }
-  input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--txt); font-size:14px; }
+  input, select { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--txt); font-size:14px; }
   details summary { cursor:pointer; color:var(--mut); font-size:14px; }
   .row { display:flex; gap:8px; margin-top:8px; }
   .row button { padding:10px; font-size:14px; }
@@ -46,6 +46,11 @@
       <summary>Settings</summary>
       <p class="sub" style="margin-top:12px">Channel link (right click the channel in Discord, Copy Link). Saved on this device only.</p>
       <input id="channel" placeholder="https://discord.com/channels/..." autocomplete="off">
+      <p class="sub" style="margin-top:14px">Image link in the message. If Discord shows a broken or empty preview, switch to Visible.</p>
+      <select id="imgMode">
+        <option value="hidden">Hidden (invisible link)</option>
+        <option value="visible">Visible (plain link)</option>
+      </select>
       <div class="row">
         <button class="sec" id="skip">Skip to next ad</button>
         <button class="sec" id="resetTimer">Reset timer</button>
@@ -57,7 +62,7 @@
 <script>
 (function () {
   var ADS = [];
-  var K = { idx: "achiniAds.idx", last: "achiniAds.last", ch: "achiniAds.channel" };
+  var K = { idx: "achiniAds.idx", last: "achiniAds.last", ch: "achiniAds.channel", mode: "achiniAds.imgMode" };
   var MIN_WAIT = 65 * 60 * 1000; // 1h05, slowmode is 1h
   var $ = function (id) { return document.getElementById(id); };
 
@@ -75,7 +80,10 @@
     img.onerror = function () { img.hidden = true; };
   }
 
-  function message(ad) { return ad.text + "\n" + ad.image; }
+  function message(ad) {
+    var hidden = get(K.mode, "hidden") !== "visible";
+    return ad.text + "\n" + (hidden ? "[\u2800](" + ad.image + ")" : ad.image);
+  }
 
   function copy(text) {
     if (navigator.clipboard && window.isSecureContext) {
@@ -125,6 +133,8 @@
   $("resetTimer").onclick = function () { set(K.last, "0"); tick(); };
   $("channel").value = get(K.ch, "");
   $("channel").onchange = function () { set(K.ch, this.value.trim()); };
+  $("imgMode").value = get(K.mode, "hidden");
+  $("imgMode").onchange = function () { set(K.mode, this.value); };
 
   fetch("ads.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (data) {
     ADS = data; render(); tick();
