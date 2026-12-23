@@ -110,7 +110,9 @@
 
   function message(ad) {
     var hidden = get(K.mode, "hidden") !== "visible";
-    return ad.text + (hidden ? "[⠀](" + ad.image + ")" : "\n" + ad.image);
+    // the image address carries the update date, so Discord fetches the new picture after a change instead of showing its cached one
+    var img = ad.image + (ad.updated ? "?v=" + encodeURIComponent(ad.updated.replace(/\D/g, "")) : "");
+    return ad.text + (hidden ? "[⠀](" + img + ")" : "\n" + img);
   }
 
   function copy(text) {
