@@ -51,7 +51,7 @@
   {
     "id": "trove-toolbox",
     "label": "Trove Toolbox",
-    "text": "# **[Trove Toolbox for Upland](<https://chromewebstore.google.com/detail/phncmkafgohmddffojpipndcflfclogm>)** :mag:\nA Chrome extension that does the hunting for you, right inside Upland.\n\n:one: **Trove**: search any trove and see which buildings give it\n:two: **Service Structures** and **Plant**: find the ones you need\n:three: **Balloons**: never miss a balloon spot\n:four: **Quests & Uppies**: track active quests and missing ingredients, find lvl 7+ Uppies in every city\n\nWorks on mobile: iOS with Orion, Android with Vivaldi",
+    "text": "# Trove Toolbox for Upland :mag:\nA Chrome extension that does the hunting for you, right inside Upland.\n\n:one: **Trove**: search any trove and see which buildings give it\n:two: **Service Structures** and **Plant**: find the ones you need\n:three: **Balloons**: never miss a balloon spot\n:four: **Quests & Uppies**: track active quests and missing ingredients, find lvl 7+ Uppies in every city\n\nWorks on mobile: iOS with Orion, Android with Vivaldi\n\nhttps://chromewebstore.google.com/detail/trove-toolbox-for-upland/phncmkafgohmddffojpipndcflfclogm",
     "image": "https://raw.githubusercontent.com/AchiniMetaventures/achini-ads/main/images/trove-toolbox.png",
     "thumb": "thumbs/trove-toolbox.jpg"
   }
