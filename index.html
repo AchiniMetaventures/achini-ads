@@ -27,6 +27,7 @@
   .info { padding:10px 12px 12px; }
   .name { font-weight:600; font-size:15px; line-height:1.25; }
   .meta { color:var(--mut); font-size:12px; margin-top:2px; }
+  .upd { color:var(--mut); font-size:11px; margin-top:2px; opacity:.8; }
   .badge { position:absolute; top:8px; left:8px; background:var(--acc); color:#fff; font-size:11px; font-weight:700; letter-spacing:.04em; padding:2px 8px; border-radius:999px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:16px; }
   details summary { cursor:pointer; color:var(--mut); font-size:14px; }
@@ -97,9 +98,10 @@
       b.type = "button"; b.className = "tile" + (ad.id === nx ? " next" : "");
       b.setAttribute("aria-label", "Copy " + ad.label);
       var badge = ad.id === nx ? '<span class="badge">NEXT</span>' : "";
-      b.innerHTML = badge + '<div class="thumb"><img alt="" loading="lazy"></div><div class="info"><div class="name"></div><div class="meta"></div></div>';
+      b.innerHTML = badge + '<div class="thumb"><img alt="" loading="lazy"></div><div class="info"><div class="name"></div><div class="upd"></div><div class="meta"></div></div>';
       b.querySelector("img").src = ad.thumb || ad.image;
       b.querySelector(".name").textContent = ad.label;
+      b.querySelector(".upd").textContent = ad.updated ? "Updated " + new Date(ad.updated).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
       b.querySelector(".meta").textContent = when(p[ad.id]);
       b.onclick = function () { pick(ad); };
       grid.appendChild(b);
