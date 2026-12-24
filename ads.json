@@ -1,5 +1,13 @@
 [
   {
+    "id": "santa-sleighs",
+    "label": "Santa Sleighs",
+    "text": "# :santa_tone2: Santa is flying over Upland!\nFind his sleighs with [Trove Toolbox for Upland](<https://chromewebstore.google.com/detail/trove-toolbox-for-upland/phncmkafgohmddffojpipndcflfclogm>): open **Find > Balloons** and tick **San Francisco**, **Manhattan** or **London**.\n\n:round_pushpin: Exact addresses, one click to get there\n:arrows_counterclockwise: Updated every 10 minutes\n:hourglass_flowing_sand: Until <t:1798477200:f>\n\nMerry Christmas and happy hunting! :christmas_tree:",
+    "image": "https://raw.githubusercontent.com/AchiniMetaventures/achini-ads/main/images/santa-sleighs.png",
+    "thumb": "thumbs/santa-sleighs.jpg",
+    "updated": "2026-12-24T19:25:51Z"
+  },
+  {
     "id": "inventory-manager",
     "label": "Inventory Manager",
     "text": "# **[Inventory Manager for Upland](<https://chromewebstore.google.com/detail/inventory-manager-for-upl/dhjdhpnefjikbfnmckfpgpbjnodjaomp>)** :package:\nA Chrome extension to run your showrooms and nurseries.\n\n**Top 4 features**\n:one: **Showroom stock**: see what is listed in USD and UPX, for map assets, ornaments, vehicles and seeds\n:two: **Bulk asset mover**: bring hundreds of assets from storage to your showrooms in one run, based on your tags and showroom settings\n:three: **Bulk list, delist and price check**: plan everything first, then run it. Seeds can follow the lowest market offers\n:four: **Smart options**: one-click manufacturing, themes and seasons per showroom\n\n**New :**\n- Property reorganization (simple or custom)\n- Write any text on a property with your assets\n- Nurseries: bulk accept or reject all pending seed requests\n- Generate advertisements images based on your asset catalog\n\n\nFeedback welcome, I would love to hear what you think! :blush:",
