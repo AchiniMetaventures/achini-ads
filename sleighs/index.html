@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa's sleighs in Upland, live</title>
+<meta name="description" content="Where are Santa's sleighs right now? Live addresses in San Francisco, Manhattan and London, refreshed automatically. By Achini Metaventures.">
+<meta property="og:title" content="Santa's sleighs in Upland, live">
+<meta property="og:description" content="Live addresses of the 15 sleighs in San Francisco, Manhattan and London. Free with Trove Toolbox.">
+<meta property="og:image" content="https://achinimetaventures.github.io/achini-ads/sleighs/logo.png">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--navy:#0b1a5c;--blue:#1a3aa6;--red:#e63a2e;--red-ink:#c62a1e;--bg:#f4f6fc;--card:#fff;--line:#d9dfec;--soft:#e6ebfa;--hover:#edf1fc;--mute:#5d6a8c;--ink:#0b1a5c;--text:#141a3a;--side:clamp(16px,5vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+.top{background:var(--navy);color:#fff;padding:18px var(--side);display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.05em}
+.brand img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:cover}
+.nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:#cfd8f7}
+.nav a:hover{color:#fff}
+.wrap{max-width:1152px;margin:0 auto;padding:0 var(--side)}
+.hero{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;padding:clamp(32px,6vw,64px) 0 32px}
+.intro{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--red-ink)}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(32px,7vw,50px);line-height:1.06;color:var(--ink);text-wrap:balance}
+.lead{margin:0;font-size:17px;line-height:1.6;color:#3f4a6e}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.btn{display:inline-block;padding:14px 22px;border-radius:10px;font-weight:600}
+.btn:hover{filter:brightness(1.1)}
+.b1{background:var(--blue);color:#fff}
+.b2{background:#fff;color:var(--ink);border:1px solid #c6cde0;padding:13px 22px}
+.panel{flex:1 1 460px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--navy);color:#cfd8f7;font-size:13px}
+.live{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.6s ease-in-out infinite}
+.dot.off{background:#f5b84b;animation:none}
+@keyframes pulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.city{padding:12px 20px;background:var(--soft);font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.06em;font-size:14px;color:var(--blue)}
+.row{display:flex;gap:14px;align-items:baseline;padding:11px 20px;border-bottom:1px solid #edf0f6;font-size:15px}
+.row:hover{background:var(--hover)}
+.n{width:22px;color:var(--mute);font-variant-numeric:tabular-nums}
+.addr{flex:1;min-width:0;font-weight:500}
+.cn{color:var(--mute);font-size:13px}
+.note{padding:14px 20px;font-size:13px;color:var(--mute)}
+.cards{display:flex;flex-wrap:wrap;gap:20px;padding:16px 0}
+.card{flex:1 1 440px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;color:var(--ink)}
+.card p{margin:0;color:#3f4a6e;line-height:1.55}
+.card a{color:var(--blue);font-weight:600}
+.discord{margin:16px 0 0;background:var(--navy);color:#fff;border-radius:16px;padding:28px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.discord h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px}
+.discord p{margin:8px 0 0;color:#cfd8f7}
+.discord .btn{background:var(--red);color:#fff}
+footer{padding:36px 0 28px;font-size:13px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><img src="logo.png" alt="" width="40" height="40"><span>ACHINI METAVENTURES</span></div>
+  <nav class="nav">
+    <a href="https://chromewebstore.google.com/detail/trove-toolbox-for-upland/phncmkafgohmddffojpipndcflfclogm">Trove Toolbox</a>
+    <a href="https://chromewebstore.google.com/detail/inventory-manager-for-upl/dhjdhpnefjikbfnmckfpgpbjnodjaomp">Inventory Manager</a>
+    <a href="https://discord.gg/fVH2jnH9c7">Discord</a>
+  </nav>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="intro">
+      <div class="eyebrow">CHRISTMAS MAGIC TAKES FLIGHT, UNTIL 28 DEC</div>
+      <h1>Where are Santa's sleighs right now?</h1>
+      <p class="lead">Fifteen sleighs fly over San Francisco, Manhattan and London. They change places about every 3 hours, and this list follows them. Click an address to open it in Upland.</p>
+      <div class="btns">
+        <a class="btn b1" href="https://chromewebstore.google.com/detail/trove-toolbox-for-upland/phncmkafgohmddffojpipndcflfclogm">Get the list in Upland with Trove Toolbox</a>
+        <a class="btn b2" href="https://discord.gg/fVH2jnH9c7">Join the server</a>
+      </div>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      <div class="bar">
+        <span class="live"><span class="dot off" id="dot"></span><span id="state">LOADING</span></span>
+        <span id="upd">Updated ...</span>
+        <span id="next">Next move about ...</span>
+      </div>
+      <div id="list">
+        <!-- last known list, shown until the live one arrives -->
+        <div class="city">SAN FRANCISCO</div>
+        <a class="row" href="https://play.upland.me/?prop_id=79517009431408"><span class="n">1</span><span class="addr">64 ATHENS ST</span><span class="cn">San Francisco</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=79522982118006"><span class="n">2</span><span class="addr">835 FOERSTER ST</span><span class="cn">San Francisco</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=79528803813514"><span class="n">3</span><span class="addr">1945 EVANS AVE</span><span class="cn">San Francisco</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=79531890818162"><span class="n">4</span><span class="addr">1914 42ND AVE</span><span class="cn">San Francisco</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=79536219342806"><span class="n">5</span><span class="addr">948 DE HARO ST</span><span class="cn">San Francisco</span></a>
+        <div class="city">MANHATTAN</div>
+        <a class="row" href="https://play.upland.me/?prop_id=81372252045965"><span class="n">6</span><span class="addr">215 PEARL ST</span><span class="cn">Manhattan</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=81381630506691"><span class="n">7</span><span class="addr">54 LAIGHT ST</span><span class="cn">Manhattan</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=81404699179188"><span class="n">8</span><span class="addr">356 W 44TH ST</span><span class="cn">Manhattan</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=81414782287231"><span class="n">9</span><span class="addr">1617 YORK AVE</span><span class="cn">Manhattan</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=81469325011257"><span class="n">10</span><span class="addr">557 ACADEMY ST</span><span class="cn">Manhattan</span></a>
+        <div class="city">LONDON</div>
+        <a class="row" href="https://play.upland.me/?prop_id=88089850506565"><span class="n">11</span><span class="addr">14 CARDINAL WALK</span><span class="cn">London</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=88096527833616"><span class="n">12</span><span class="addr">38 JERMYN ST</span><span class="cn">London</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=88097450581608"><span class="n">13</span><span class="addr">1A ANGEL LN</span><span class="cn">London</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=88100302707669"><span class="n">14</span><span class="addr">22A KINGSWAY</span><span class="cn">London</span></a>
+        <a class="row" href="https://play.upland.me/?prop_id=88103423268052"><span class="n">15</span><span class="addr">114B WESTBOURNE PARK RD</span><span class="cn">London</span></a>
+      </div>
+      <div class="note" id="note">Loading the live list...</div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2>Trove Toolbox</h2>
+      <p>Free Chrome extension. See the sleighs inside the game, get the addresses of the best Uppies, and find troves and service structures. Works on desktop and on iPad with Orion.</p>
+      <a href="https://chromewebstore.google.com/detail/trove-toolbox-for-upland/phncmkafgohmddffojpipndcflfclogm">Add to Chrome</a>
+    </div>
+    <div class="card">
+      <h2>Inventory Manager</h2>
+      <p>Showroom stock, bulk asset mover, bulk list and delist, nursery tools. Built for creators who sell.</p>
+      <a href="https://chromewebstore.google.com/detail/inventory-manager-for-upl/dhjdhpnefjikbfnmckfpgpbjnodjaomp">Add to Chrome</a>
+    </div>
+  </section>
+
+  <section class="discord">
+    <div><h2>Request features and get updates</h2><p>Join the server to ask for a new feature and hear first when a new version is out.</p></div>
+    <a class="btn" href="https://discord.gg/fVH2jnH9c7">Join the server</a>
+  </section>
+
+  <footer>Achini Metaventures. Independent and not affiliated with Uplandme, Inc.</footer>
+</main>
+
+<script>
+(function () {
+  var SRC = "https://raw.githubusercontent.com/AchiniMetaventures/upland-trove-data/live/balloons-live.json";
+  var EVERY = 300; // seconds between two reads
+  var END = Date.parse("2026-12-28T17:00:00Z"); // end of the event, 18:00 in Paris
+  var $ = function (id) { return document.getElementById(id); };
+  var left = EVERY, scannedAt = null, ok = false;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function render(data) {
+    var list = $("list"), n = 0, frag = document.createDocumentFragment();
+    (data.cities || []).forEach(function (c) {
+      var items = c.balloons || [];
+      if (!items.length) return;
+      frag.appendChild(el("div", "city", String(c.name || "").toUpperCase()));
+      items.forEach(function (b) {
+        if (!/^\d+$/.test(String(b.propId))) return;
+        n++;
+        var a = el("a", "row");
+        a.href = "https://play.upland.me/?prop_id=" + b.propId;
+        a.appendChild(el("span", "n", String(n)));
+        a.appendChild(el("span", "addr", b.address || "Unknown address"));
+        a.appendChild(el("span", "cn", c.name || ""));
+        frag.appendChild(a);
+      });
+    });
+    if (!n) { $("note").textContent = "No sleigh found in the last read. The list will come back by itself."; return; }
+    list.textContent = "";
+    list.appendChild(frag);
+  }
+
+  function nextMove() {
+    // Sleighs move at 00:00, 03:00, 06:00... Paris time (3 hours apart)
+    var f = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Paris", hour: "2-digit", hour12: false });
+    var now = new Date(), h = parseInt(f.format(now), 10) % 24;
+    var diff = (Math.floor(h / 3) + 1) * 3 - h;
+    var t = new Date(now.getTime() + diff * 3600000);
+    t.setUTCMinutes(0, 0, 0);
+    return "Next move about " + new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(t);
+  }
+
+  function paint() {
+    var over = Date.now() > END;
+    $("dot").className = "dot" + (ok && !over ? "" : " off");
+    $("state").textContent = over ? "EVENT OVER" : ok ? "LIVE" : "LOADING";
+    $("next").textContent = over ? "See you next event" : nextMove();
+    if (scannedAt) {
+      var m = Math.max(0, Math.round((Date.now() - scannedAt) / 60000));
+      $("upd").textContent = "Updated " + (m < 1 ? "just now" : m + " min ago") + ", refresh in " + Math.floor(left / 60) + ":" + ("0" + (left % 60)).slice(-2);
+      if (m > 45 && !over) $("note").textContent = "The list has not been updated for a while. It may be out of date.";
+    }
+  }
+
+  function load() {
+    left = EVERY;
+    fetch(SRC + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        scannedAt = Date.parse(d.scannedAt) || Date.now(); ok = true;
+        render(d);
+        $("note").textContent = "Read from Upland's public map by a robot, about every 10 minutes. This page reads the list again every 5 minutes.";
+        paint();
+      })
+      .catch(function () { ok = false; $("note").textContent = "Could not load the live list. Showing the last known addresses."; paint(); });
+  }
+
+  load();
+  setInterval(function () { left -= 1; if (left <= 0) load(); else paint(); }, 1000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && left < EVERY - 60) load(); });
+})();
+</script>
+</body>
+</html>
