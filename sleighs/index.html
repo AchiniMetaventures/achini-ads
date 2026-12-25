@@ -218,5 +218,19 @@ footer{padding:36px 0 28px;font-size:13px;color:var(--mute);text-align:center}
   document.addEventListener("visibilitychange", function () { if (!document.hidden && left < EVERY - 60) load(); });
 })();
 </script>
+<script>
+// Visits and clicks, counted without cookies (GoatCounter)
+document.addEventListener("click", function (e) {
+  var a = e.target.closest ? e.target.closest("a[href]") : null;
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var h = a.href, city = a.querySelector(".cn"), name = "";
+  if (h.indexOf("play.upland.me") > 0) name = "address-" + (city ? city.textContent.toLowerCase().replace(/[^a-z]+/g, "-") : "other");
+  else if (h.indexOf("trove-toolbox") > 0) name = "trove-toolbox";
+  else if (h.indexOf("inventory-manager") > 0) name = "inventory-manager";
+  else if (h.indexOf("discord") > 0) name = "discord";
+  if (name) window.goatcounter.count({ path: "click-" + name, title: "Click: " + name, event: true });
+});
+</script>
+<script data-goatcounter="https://achini.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
