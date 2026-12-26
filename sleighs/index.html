@@ -151,7 +151,7 @@ footer{padding:36px 0 28px;font-size:13px;color:var(--mute);text-align:center}
     if (now >= END) return "over";
     if (!scannedAt) return failed ? "down" : "loading";
     if (scannedAt < move + 60000) return now - move < LATE ? "moving" : "stale";
-    return now - scannedAt > 45 * 60000 ? "stale" : "live";
+    return "live"; // read after the last move: good until the next one
   }
 
   function render(data) {
@@ -182,11 +182,12 @@ footer{padding:36px 0 28px;font-size:13px;color:var(--mute);text-align:center}
     down: "The live list could not be read. Trying again in a moment.",
     moving: "The sleighs are changing places. These are the previous addresses, the new list is on its way.",
     stale: "The list has not been updated for a while. These addresses may be out of date.",
-    live: "Read from Upland's public map about every 10 minutes. This page refreshes by itself."
+    live: "Read from Upland's public map right after every move. This page refreshes by itself."
   };
 
   function paint() {
     var p = phase(), now = Date.now();
+    if (p === "moving" && left > SOON) left = SOON; // the new list is about to come
     $("dot").className = "dot" + (p === "live" ? "" : " off");
     $("state").textContent = STATE[p];
     $("note").textContent = NOTE[p];
