@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trove Toolbox reviews</title>
+<noscript><meta http-equiv="refresh" content="0; url=https://chromewebstore.google.com/detail/smart-address-clipboard-f/phncmkafgohmddffojpipndcflfclogm/reviews"></noscript>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: Canvas; color: CanvasText; font: 16px/1.5 system-ui, sans-serif; text-align: center; padding: 0 16px; }
+</style>
+</head>
+<body>
+<p>Opening the Chrome Web Store...<br><a id="go" href="https://chromewebstore.google.com/detail/smart-address-clipboard-f/phncmkafgohmddffojpipndcflfclogm/reviews">Click here if nothing happens</a></p>
+<script>
+// Counts the click (GoatCounter, no cookies), then goes to the reviews. The counter never delays the player by more than 1.2 s.
+(function () {
+  var store = document.getElementById("go").href, gone = false;
+  function go() { if (gone) return; gone = true; location.replace(store); }
+  var from = (/[?&]from=([a-z0-9-]{1,24})(&|$)/.exec(location.search) || [])[1] || "other";
+  setTimeout(go, 1200);
+  try {
+    var hit = new Image();
+    hit.onload = hit.onerror = go;
+    hit.referrerPolicy = "no-referrer";
+    hit.src = "https://achini.goatcounter.com/count?p=" + encodeURIComponent("click-review-" + from) + "&t=" + encodeURIComponent("Click: review (" + from + ")") + "&e=true&rnd=" + Math.random().toString(36).slice(2, 8);
+  } catch (e) { go(); }
+})();
+</script>
+</body>
+</html>
